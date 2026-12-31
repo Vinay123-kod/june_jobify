@@ -1,0 +1,66 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'chatbot.css' %}">
+
+<div id="jobify-chatbot-root"
+     data-status-url="{% url 'chatbot_status' %}"
+     data-message-url="{% url 'chatbot_message' %}">
+    {% csrf_token %}
+
+    <button id="jobify-chat-fab"
+            type="button"
+            class="jobify-chat-fab"
+            aria-label="Open Jobify AI Assistant"
+            aria-controls="jobify-chat-panel"
+            aria-expanded="false"
+            title="Jobify AI Assistant">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a9 9 0 0 0-9 9c0 2.13.74 4.09 1.98 5.63L3.5 21.5l5.02-1.42A8.96 8.96 0 0 0 12 20a9 9 0 0 0 0-18Zm-3.25 10.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm3.25 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm3.25 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/>
+        </svg>
+    </button>
+
+    <section id="jobify-chat-panel"
+             class="jobify-chat-panel"
+             role="dialog"
+             aria-label="Jobify AI Assistant"
+             hidden>
+        <header class="jobify-chat-header">
+            <div class="jobify-chat-title-group">
+                <h4 class="jobify-chat-title">Jobify AI Assistant</h4>
+                <span class="jobify-chat-subtitle">
+                    <span id="jobify-chat-status-dot" class="jobify-chat-dot loading"></span>
+                    <span id="jobify-chat-status-text">Initializing...</span>
+                </span>
+            </div>
+            <div class="jobify-chat-header-actions">
+                <button id="jobify-chat-clear"
+                        type="button"
+                        class="jobify-chat-icon-btn"
+                        title="Clear conversation"
+                        aria-label="Clear conversation">&#8635;</button>
+                <button id="jobify-chat-close"
+                        type="button"
+                        class="jobify-chat-icon-btn"
+                        title="Close assistant"
+                        aria-label="Close assistant">&times;</button>
+            </div>
+        </header>
+
+        <div id="jobify-chat-banner" class="jobify-chat-banner" hidden></div>
+
+        <div id="jobify-chat-messages" class="jobify-chat-messages" aria-live="polite"></div>
+
+        <div id="jobify-chat-suggestions" class="jobify-chat-suggestions" hidden></div>
+
+        <form id="jobify-chat-form" class="jobify-chat-form" autocomplete="off">
+            <input id="jobify-chat-input"
+                   type="text"
+                   class="jobify-chat-input"
+                   maxlength="1000"
+                   placeholder="Ask about jobs, skills, or applications..."
+                   aria-label="Ask Jobify AI Assistant">
+            <button id="jobify-chat-send" type="submit" class="jobify-chat-send">Send</button>
+        </form>
+    </section>
+</div>
+
+<script src="{% static 'chatbot.js' %}" defer></script>

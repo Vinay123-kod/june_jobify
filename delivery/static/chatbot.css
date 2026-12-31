@@ -1,0 +1,370 @@
+/* Jobify AI Assistant — Floating Chatbot Widget (matches style.css tokens) */
+
+.jobify-chat-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9998;
+    width: 60px;
+    height: 60px;
+    min-height: 60px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background: linear-gradient(135deg, var(--brand, #17684d) 0%, var(--brand-dark, #10513c) 100%);
+    color: #ffffff;
+    box-shadow: 0 10px 28px rgba(16, 81, 60, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.jobify-chat-fab:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 14px 32px rgba(16, 81, 60, 0.42);
+    background: linear-gradient(135deg, var(--brand-dark, #10513c) 0%, #0a3c2c 100%);
+}
+
+.jobify-chat-fab svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+}
+
+.jobify-chat-panel {
+    position: fixed;
+    right: 24px;
+    bottom: 96px;
+    z-index: 9999;
+    width: 390px;
+    max-width: calc(100vw - 24px);
+    height: 560px;
+    max-height: calc(100vh - 120px);
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border-strong, #b9c9bd);
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(27, 41, 34, 0.22);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+    color: var(--text-main, #1b2922);
+}
+
+.jobify-chat-panel[hidden] {
+    display: none !important;
+}
+
+.jobify-chat-header {
+    background: linear-gradient(135deg, var(--brand, #17684d) 0%, var(--brand-dark, #10513c) 100%);
+    color: #ffffff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.jobify-chat-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.jobify-chat-title {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.jobify-chat-subtitle {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.86);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.jobify-chat-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #86efac;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.jobify-chat-dot.offline {
+    background: #fca5a5;
+}
+
+.jobify-chat-dot.loading {
+    background: #fde68a;
+}
+
+.jobify-chat-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.jobify-chat-icon-btn {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    padding: 0;
+    margin: 0;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff !important;
+    font-size: 15px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.jobify-chat-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+    transform: none;
+}
+
+.jobify-chat-banner {
+    padding: 8px 12px;
+    font-size: 12px;
+    line-height: 1.35;
+    background: #fff7ed;
+    color: #9a3412;
+    border-bottom: 1px solid #fed7aa;
+    flex-shrink: 0;
+}
+
+.jobify-chat-banner.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border-bottom-color: #fecaca;
+}
+
+.jobify-chat-banner[hidden] {
+    display: none !important;
+}
+
+.jobify-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    background: #f6f8f6;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.jobify-chat-msg {
+    max-width: 86%;
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.jobify-chat-msg-user {
+    align-self: flex-end;
+    background: var(--brand, #17684d);
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.jobify-chat-msg-assistant {
+    align-self: flex-start;
+    background: #ffffff;
+    color: var(--text-main, #1b2922);
+    border: 1px solid var(--border-soft, #dce5de);
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 6px rgba(27, 41, 34, 0.04);
+}
+
+.jobify-chat-msg-error {
+    align-self: flex-start;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-bottom-left-radius: 4px;
+}
+
+.jobify-chat-msg-meta {
+    display: block;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border-soft, #dce5de);
+    font-size: 11px;
+    color: var(--text-muted, #5d6b62);
+}
+
+.jobify-chat-sources {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.jobify-chat-source-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    background: #edf3ee;
+    color: var(--brand-dark, #10513c);
+    border: 1px solid var(--border-soft, #dce5de);
+}
+
+.jobify-chat-suggestions {
+    padding: 8px 12px;
+    background: #ffffff;
+    border-top: 1px solid var(--border-soft, #dce5de);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+}
+
+.jobify-chat-suggestions[hidden] {
+    display: none !important;
+}
+
+.jobify-chat-chip {
+    flex: 0 0 auto;
+    min-height: 28px;
+    padding: 5px 10px;
+    margin: 0;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong, #b9c9bd);
+    background: #f3f6f3;
+    color: var(--text-main, #1b2922) !important;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.jobify-chat-chip:hover {
+    background: #e4ede7;
+    border-color: var(--brand, #17684d);
+    color: var(--brand-dark, #10513c) !important;
+    transform: none;
+}
+
+.jobify-chat-form {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    border: none !important;
+    border-top: 1px solid var(--border-soft, #dce5de) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.jobify-chat-input {
+    flex: 1;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 9px 12px !important;
+    border: 1px solid var(--border-strong, #b9c9bd) !important;
+    border-radius: 8px !important;
+    font-size: 13.5px !important;
+    background: #ffffff !important;
+    color: var(--text-main, #1b2922) !important;
+}
+
+.jobify-chat-send {
+    min-height: 38px !important;
+    padding: 8px 14px !important;
+    margin: 0 !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--brand, #17684d) !important;
+    background: var(--brand, #17684d) !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.jobify-chat-send:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.jobify-chat-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 0;
+}
+
+.jobify-chat-typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand, #17684d);
+    opacity: 0.4;
+    animation: jobifyTyping 1.2s infinite ease-in-out;
+}
+
+.jobify-chat-typing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.jobify-chat-typing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes jobifyTyping {
+    0%, 80%, 100% {
+        opacity: 0.35;
+        transform: translateY(0);
+    }
+    40% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
+
+@media (max-width: 480px) {
+    .jobify-chat-fab {
+        right: 16px;
+        bottom: 16px;
+        width: 54px;
+        height: 54px;
+        min-height: 54px;
+    }
+
+    .jobify-chat-panel {
+        right: 8px;
+        left: 8px;
+        bottom: 78px;
+        width: auto;
+        max-width: none;
+        height: calc(100vh - 96px);
+        max-height: 75vh;
+    }
+}

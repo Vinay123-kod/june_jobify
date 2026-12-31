@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+    <h3>Sign In Below:</h3>
+    <form method="POST" action="{% url 'signin' %}">
+        {% csrf_token %}
+        <label for="">Username</label>
+        <input type="text" name="username" id="">
+        <br><br>
+        <label for="">Password</label>
+        <input type="password" name="password" id="">
+        <br><br>
+        <br><br>
+        <button type="submit">Sign In</button>
+        <button type="reset">Cancel</button>
+    </form>
+</body>
+
+</html>
